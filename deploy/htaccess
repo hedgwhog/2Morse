@@ -1,0 +1,6 @@
+Options +ExecCGI
+AddHandler cgi-script .cgi
+AddType application/wasm .wasm
+<FilesMatch "\.(db|sqlite)$">
+    Require all denied
+</FilesMatch>

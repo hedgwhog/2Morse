@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Notes</title>
+</head>
+<body>
+    <button id="open">Open notes</button>
+    <script>
+        document.getElementById("open").onclick = async function () {
+            const url = new URL("index.html", location.href).href;
+
+            if ("documentPictureInPicture" in window) {
+                const picture = await documentPictureInPicture.requestWindow({ 
+                    width: 300, 
+                    height: 380 
+                });
+                picture.document.body.style.margin = "0";
+
+                const frame = picture.document.createElement("iframe");
+                frame.src = url;
+                frame.style.cssText = "border: 0; width: 100vw; height: 100vh; display: block";
+                picture.document.body.append(frame);
+            } else {
+                window.open(url, "notes", "width=300,height=380");
+            }
+        };
+    </script>
+</body>
+</html>
